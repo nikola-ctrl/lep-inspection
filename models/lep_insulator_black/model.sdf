@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="lep_insulator_black">
+    <static>true</static>
+    <link name="insulator_link">
+      <visual name="shackle_pin">
+        <pose>0.000000 0.000000 -0.006000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.006000</radius><length>0.012000</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.560000 0.580000 0.610000 1.000000</ambient>
+          <diffuse>0.640000 0.660000 0.690000 1.000000</diffuse>
+          <specular>0.300000 0.300000 0.320000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.45</roughness>
+              <metalness>0.35</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shackle_ring">
+        <pose>0.000000 0.000000 -0.013000 1.570796 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.011000</radius><length>0.007000</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.560000 0.580000 0.610000 1.000000</ambient>
+          <diffuse>0.640000 0.660000 0.690000 1.000000</diffuse>
+          <specular>0.300000 0.300000 0.320000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.45</roughness>
+              <metalness>0.35</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="polymer_neck">
+        <pose>0.000000 0.000000 -0.023000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.020000</radius><length>0.014000</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="polymer_core">
+        <pose>0.000000 0.000000 -0.075000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.023000</radius><length>0.112000</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_1_top">
+        <pose>0.000000 0.000000 -0.032500 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.032000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_1_mid">
+        <pose>0.000000 0.000000 -0.036000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.042000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_1_rim">
+        <pose>0.000000 0.000000 -0.040000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.050000</radius><length>0.005500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_2_top">
+        <pose>0.000000 0.000000 -0.058500 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.032000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_2_mid">
+        <pose>0.000000 0.000000 -0.062000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.042000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_2_rim">
+        <pose>0.000000 0.000000 -0.066000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.050000</radius><length>0.005500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_3_top">
+        <pose>0.000000 0.000000 -0.084500 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.032000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_3_mid">
+        <pose>0.000000 0.000000 -0.088000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.042000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_3_rim">
+        <pose>0.000000 0.000000 -0.092000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.050000</radius><length>0.005500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_4_top">
+        <pose>0.000000 0.000000 -0.110500 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.032000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_4_mid">
+        <pose>0.000000 0.000000 -0.114000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.042000</radius><length>0.004500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="shed_4_rim">
+        <pose>0.000000 0.000000 -0.118000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.050000</radius><length>0.005500</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.045000 0.045000 0.050000 1.000000</ambient>
+          <diffuse>0.055000 0.055000 0.060000 1.000000</diffuse>
+          <specular>0.140000 0.140000 0.140000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.55</roughness>
+              <metalness>0.08</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="bottom_nut">
+        <pose>0.000000 0.000000 -0.135000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.011000</radius><length>0.008000</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.440000 0.460000 0.490000 1.000000</ambient>
+          <diffuse>0.500000 0.520000 0.550000 1.000000</diffuse>
+          <specular>0.320000 0.320000 0.350000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.40</roughness>
+              <metalness>0.45</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="bottom_clamp_hub">
+        <pose>0.000000 0.000000 -0.144000 0.000000 0.000000 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.010000</radius><length>0.012000</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.560000 0.580000 0.610000 1.000000</ambient>
+          <diffuse>0.640000 0.660000 0.690000 1.000000</diffuse>
+          <specular>0.300000 0.300000 0.320000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.45</roughness>
+              <metalness>0.35</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="bottom_clamp_bar">
+        <pose>0.000000 0.000000 -0.145000 0.000000 1.570796 0.000000</pose>
+        <geometry>
+          <cylinder><radius>0.003500</radius><length>0.052000</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.560000 0.580000 0.610000 1.000000</ambient>
+          <diffuse>0.640000 0.660000 0.690000 1.000000</diffuse>
+          <specular>0.300000 0.300000 0.320000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.45</roughness>
+              <metalness>0.35</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="insulator_collision">
+        <pose>0 0 -0.075 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.050</radius><length>0.150</length></cylinder>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

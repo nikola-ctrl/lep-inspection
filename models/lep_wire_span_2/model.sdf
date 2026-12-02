@@ -1,0 +1,688 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="lep_wire_span_2">
+    <static>true</static>
+    <link name="wires_link">
+      <visual name="wire_1_seg_1">
+        <pose>-0.913392 1.378443 1.039410 1.635506 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_2">
+        <pose>-1.122632 1.127363 1.020585 1.621154 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_3">
+        <pose>-1.331872 0.876283 1.006465 1.606781 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_4">
+        <pose>-1.541112 0.625203 0.997052 1.592393 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_5">
+        <pose>-1.750352 0.374123 0.992346 1.577996 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_6">
+        <pose>-1.959592 0.123043 0.992346 1.563596 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_7">
+        <pose>-2.168832 -0.128037 0.997052 1.549200 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_8">
+        <pose>-2.378072 -0.379117 1.006465 1.534812 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_9">
+        <pose>-2.587312 -0.630197 1.020585 1.520439 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_1_seg_10">
+        <pose>-2.796552 -0.881277 1.039410 1.506087 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_1">
+        <pose>-1.835248 2.146677 1.039410 1.635506 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_2">
+        <pose>-2.044488 1.895597 1.020585 1.621154 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_3">
+        <pose>-2.253728 1.644517 1.006465 1.606781 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_4">
+        <pose>-2.462968 1.393437 0.997052 1.592393 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_5">
+        <pose>-2.672208 1.142357 0.992346 1.577996 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_6">
+        <pose>-2.881448 0.891277 0.992346 1.563596 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_7">
+        <pose>-3.090688 0.640197 0.997052 1.549200 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_8">
+        <pose>-3.299928 0.389117 1.006465 1.534812 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_9">
+        <pose>-3.509168 0.138037 1.020585 1.520439 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_2_seg_10">
+        <pose>-3.718408 -0.113043 1.039410 1.506087 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_1">
+        <pose>-1.835248 2.146677 0.739410 1.635506 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_2">
+        <pose>-2.044488 1.895597 0.720585 1.621154 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_3">
+        <pose>-2.253728 1.644517 0.706465 1.606781 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_4">
+        <pose>-2.462968 1.393437 0.697052 1.592393 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_5">
+        <pose>-2.672208 1.142357 0.692346 1.577996 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_6">
+        <pose>-2.881448 0.891277 0.692346 1.563596 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_7">
+        <pose>-3.090688 0.640197 0.697052 1.549200 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_8">
+        <pose>-3.299928 0.389117 0.706465 1.534812 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_9">
+        <pose>-3.509168 0.138037 0.720585 1.520439 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_3_seg_10">
+        <pose>-3.718408 -0.113043 0.739410 1.506087 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_1">
+        <pose>-0.913392 1.378443 0.739410 1.635506 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_2">
+        <pose>-1.122632 1.127363 0.720585 1.621154 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_3">
+        <pose>-1.331872 0.876283 0.706465 1.606781 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_4">
+        <pose>-1.541112 0.625203 0.697052 1.592393 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_5">
+        <pose>-1.750352 0.374123 0.692346 1.577996 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_6">
+        <pose>-1.959592 0.123043 0.692346 1.563596 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328846</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_7">
+        <pose>-2.168832 -0.128037 0.697052 1.549200 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.328913</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_8">
+        <pose>-2.378072 -0.379117 0.706465 1.534812 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329049</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_9">
+        <pose>-2.587312 -0.630197 0.720585 1.520439 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329252</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="wire_4_seg_10">
+        <pose>-2.796552 -0.881277 0.739410 1.506087 -0.000000 -0.694754</pose>
+        <geometry>
+          <cylinder><radius>0.005500</radius><length>0.329523</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.340000 0.360000 0.400000 1.000000</ambient>
+          <diffuse>0.400000 0.420000 0.460000 1.000000</diffuse>
+          <specular>0.350000 0.350000 0.380000 1.000000</specular>
+          <pbr>
+            <metal>
+              <roughness>0.38</roughness>
+              <metalness>0.55</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

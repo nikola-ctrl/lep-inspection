@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <world name="clover2_aruco">
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <plugin filename="gz-sim-air-pressure-system" name="gz::sim::systems::AirPressure" />
+    <plugin filename="gz-sim-air-speed-system" name="gz::sim::systems::AirSpeed" />
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench" />
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat" />
+    <plugin filename="gz-sim-magnetometer-system" name="gz::sim::systems::Magnetometer" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <physics type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <dart>
+        <collision_detector>bullet</collision_detector>
+      </dart>
+    </physics>
+
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic" />
+
+    <scene>
+      <grid>false</grid>
+      <ambient>0.45 0.45 0.45 1</ambient>
+      <background>0.72 0.72 0.74 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box><size>100 100 0.1</size></box>
+          </geometry>
+          <surface><friction /><bounce /><contact /></surface>
+        </collision>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+
+    <light name="sunUTC" type="directional">
+      <pose>0 0 500 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1.0</intensity>
+      <direction>0.001 0.625 -0.78</direction>
+      <diffuse>0.904 0.904 0.904 1</diffuse>
+      <specular>0.271 0.271 0.271 1</specular>
+      <attenuation>
+        <range>2000</range>
+        <linear>0</linear>
+        <constant>1</constant>
+        <quadratic>0</quadratic>
+      </attenuation>
+    </light>
+
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg>
+      <longitude_deg>8.546163739800146</longitude_deg>
+      <elevation>0</elevation>
+    </spherical_coordinates>
+
+    <include>
+      <uri>model://lep_aruco_plane</uri>
+      <name>lep_aruco_plane</name>
+      <pose>0.0 0.0 -0.0245 0 0 3.141592653589793</pose>
+    </include>
+    <include>
+      <uri>model://lep_pylon</uri>
+      <name>pylon_1</name>
+      <pose>0.040600 3.460400 0.0005 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_red</uri>
+      <name>pylon_1_insulator_1</name>
+      <pose>0.501528 3.076283 1.200000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_brown</uri>
+      <name>pylon_1_insulator_2</name>
+      <pose>-0.420328 3.844517 1.200000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_black</uri>
+      <name>pylon_1_insulator_3</name>
+      <pose>-0.420328 3.844517 0.900000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_black</uri>
+      <name>pylon_1_insulator_4</name>
+      <pose>0.501528 3.076283 0.900000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_pylon</uri>
+      <name>pylon_2</name>
+      <pose>-1.269700 1.888100 0.0005 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_black</uri>
+      <name>pylon_2_insulator_1</name>
+      <pose>-0.808772 1.503983 1.200000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_black</uri>
+      <name>pylon_2_insulator_2</name>
+      <pose>-1.730628 2.272217 1.200000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_black</uri>
+      <name>pylon_2_insulator_3</name>
+      <pose>-1.730628 2.272217 0.900000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_red</uri>
+      <name>pylon_2_insulator_4</name>
+      <pose>-0.808772 1.503983 0.900000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_pylon</uri>
+      <name>pylon_3</name>
+      <pose>-3.362100 -0.622700 0.0005 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_red</uri>
+      <name>pylon_3_insulator_1</name>
+      <pose>-2.901172 -1.006817 1.200000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_black</uri>
+      <name>pylon_3_insulator_2</name>
+      <pose>-3.823028 -0.238583 1.200000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_red</uri>
+      <name>pylon_3_insulator_3</name>
+      <pose>-3.823028 -0.238583 0.900000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_insulator_black</uri>
+      <name>pylon_3_insulator_4</name>
+      <pose>-2.901172 -1.006817 0.900000 0 0 -2.265548</pose>
+    </include>
+    <include>
+      <uri>model://lep_wire_span_1</uri>
+      <name>lep_wire_span_1</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://lep_wire_span_2</uri>
+      <name>lep_wire_span_2</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

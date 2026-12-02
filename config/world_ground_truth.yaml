@@ -1,0 +1,71 @@
+frame_id: aruco_map
+seed: 42
+line_yaw_rad: 4.017637
+total_length_m: 5.3150
+pylons:
+  - id: pylon_1
+    base_center:
+      x: 0.0406
+      y: 3.4604
+      z: 0.0000
+    front_yaw_rad: -2.265548
+    front_direction:
+      dx: -0.640195
+      dy: -0.768213
+    insulators:
+      - number: 1
+        color: Красный
+        state: Дефект
+      - number: 2
+        color: Коричневый
+        state: Износ
+      - number: 3
+        color: Чёрный
+        state: Исправен
+      - number: 4
+        color: Чёрный
+        state: Исправен
+  - id: pylon_2
+    base_center:
+      x: -1.2697
+      y: 1.8881
+      z: 0.0000
+    front_yaw_rad: -2.265548
+    front_direction:
+      dx: -0.640195
+      dy: -0.768213
+    insulators:
+      - number: 1
+        color: Чёрный
+        state: Исправен
+      - number: 2
+        color: Чёрный
+        state: Исправен
+      - number: 3
+        color: Чёрный
+        state: Исправен
+      - number: 4
+        color: Красный
+        state: Дефект
+  - id: pylon_3
+    base_center:
+      x: -3.3621
+      y: -0.6227
+      z: 0.0000
+    front_yaw_rad: -2.265548
+    front_direction:
+      dx: -0.640195
+      dy: -0.768213
+    insulators:
+      - number: 1
+        color: Красный
+        state: Дефект
+      - number: 2
+        color: Чёрный
+        state: Исправен
+      - number: 3
+        color: Красный
+        state: Дефект
+      - number: 4
+        color: Чёрный
+        state: Исправен

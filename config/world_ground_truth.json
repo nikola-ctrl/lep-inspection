@@ -1,0 +1,243 @@
+{
+  "frame_id": "aruco_map",
+  "seed": 42,
+  "line_yaw_rad": 4.017637,
+  "total_length_m": 5.315,
+  "pylons": [
+    {
+      "id": "pylon_1",
+      "base_center": {
+        "x": 0.0406,
+        "y": 3.4604,
+        "z": 0.0
+      },
+      "front_yaw_rad": -2.265548,
+      "front_direction": {
+        "dx": -0.640195,
+        "dy": -0.768213
+      },
+      "insulators": [
+        {
+          "number": 1,
+          "color_key": "red",
+          "color": "Красный",
+          "state": "Дефект"
+        },
+        {
+          "number": 2,
+          "color_key": "brown",
+          "color": "Коричневый",
+          "state": "Износ"
+        },
+        {
+          "number": 3,
+          "color_key": "black",
+          "color": "Чёрный",
+          "state": "Исправен"
+        },
+        {
+          "number": 4,
+          "color_key": "black",
+          "color": "Чёрный",
+          "state": "Исправен"
+        }
+      ]
+    },
+    {
+      "id": "pylon_2",
+      "base_center": {
+        "x": -1.2697,
+        "y": 1.8881,
+        "z": 0.0
+      },
+      "front_yaw_rad": -2.265548,
+      "front_direction": {
+        "dx": -0.640195,
+        "dy": -0.768213
+      },
+      "insulators": [
+        {
+          "number": 1,
+          "color_key": "black",
+          "color": "Чёрный",
+          "state": "Исправен"
+        },
+        {
+          "number": 2,
+          "color_key": "black",
+          "color": "Чёрный",
+          "state": "Исправен"
+        },
+        {
+          "number": 3,
+          "color_key": "black",
+          "color": "Чёрный",
+          "state": "Исправен"
+        },
+        {
+          "number": 4,
+          "color_key": "red",
+          "color": "Красный",
+          "state": "Дефект"
+        }
+      ]
+    },
+    {
+      "id": "pylon_3",
+      "base_center": {
+        "x": -3.3621,
+        "y": -0.6227,
+        "z": 0.0
+      },
+      "front_yaw_rad": -2.265548,
+      "front_direction": {
+        "dx": -0.640195,
+        "dy": -0.768213
+      },
+      "insulators": [
+        {
+          "number": 1,
+          "color_key": "red",
+          "color": "Красный",
+          "state": "Дефект"
+        },
+        {
+          "number": 2,
+          "color_key": "black",
+          "color": "Чёрный",
+          "state": "Исправен"
+        },
+        {
+          "number": 3,
+          "color_key": "red",
+          "color": "Красный",
+          "state": "Дефект"
+        },
+        {
+          "number": 4,
+          "color_key": "black",
+          "color": "Чёрный",
+          "state": "Исправен"
+        }
+      ]
+    }
+  ],
+  "wire_spans": [
+    {
+      "from_pylon": "pylon_1",
+      "to_pylon": "pylon_2",
+      "wires": [
+        {
+          "insulator_number": 1,
+          "start": [
+            0.5015,
+            3.0763,
+            1.05
+          ],
+          "end": [
+            -0.8088,
+            1.504,
+            1.05
+          ]
+        },
+        {
+          "insulator_number": 2,
+          "start": [
+            -0.4203,
+            3.8445,
+            1.05
+          ],
+          "end": [
+            -1.7306,
+            2.2722,
+            1.05
+          ]
+        },
+        {
+          "insulator_number": 3,
+          "start": [
+            -0.4203,
+            3.8445,
+            0.75
+          ],
+          "end": [
+            -1.7306,
+            2.2722,
+            0.75
+          ]
+        },
+        {
+          "insulator_number": 4,
+          "start": [
+            0.5015,
+            3.0763,
+            0.75
+          ],
+          "end": [
+            -0.8088,
+            1.504,
+            0.75
+          ]
+        }
+      ]
+    },
+    {
+      "from_pylon": "pylon_2",
+      "to_pylon": "pylon_3",
+      "wires": [
+        {
+          "insulator_number": 1,
+          "start": [
+            -0.8088,
+            1.504,
+            1.05
+          ],
+          "end": [
+            -2.9012,
+            -1.0068,
+            1.05
+          ]
+        },
+        {
+          "insulator_number": 2,
+          "start": [
+            -1.7306,
+            2.2722,
+            1.05
+          ],
+          "end": [
+            -3.823,
+            -0.2386,
+            1.05
+          ]
+        },
+        {
+          "insulator_number": 3,
+          "start": [
+            -1.7306,
+            2.2722,
+            0.75
+          ],
+          "end": [
+            -3.823,
+            -0.2386,
+            0.75
+          ]
+        },
+        {
+          "insulator_number": 4,
+          "start": [
+            -0.8088,
+            1.504,
+            0.75
+          ],
+          "end": [
+            -2.9012,
+            -1.0068,
+            0.75
+          ]
+        }
+      ]
+    }
+  ]
+}

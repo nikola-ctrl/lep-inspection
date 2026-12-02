@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>lep_inspection</name>
+  <version>1.0.0</version>
+  <description>Autonomous power line (LEP) inspection package for Klever 5 (clover2) in ROS 2 Jazzy + Gazebo.</description>
+  <maintainer email="team@nto-robotics.local">NTO Flying Robotics Team</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>mavros_msgs</exec_depend>
+  <exec_depend>clover2</exec_depend>
+  <exec_depend>clover2_sim</exec_depend>
+  <exec_depend>clover2_gz_sim</exec_depend>
+  <exec_depend>clover2_nav_msgs</exec_depend>
+  <exec_depend>lep_interfaces</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

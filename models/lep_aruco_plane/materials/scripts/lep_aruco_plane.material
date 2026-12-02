@@ -1,0 +1,15 @@
+material LepAruco/Grid
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture aruco_grid.png
+        filtering none
+      }
+    }
+  }
+}
