@@ -3,50 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Мониторинг ЛЭП — Панель оператора Клевер 5</title>
+  <title>Обследование ЛЭП</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>Мониторинг ЛЭП · Клевер 5</h1>
-      <span id="ros-badge" class="badge badge-muted">Подключение...</span>
-    </div>
-    <div class="controls">
+  <header class="header">
+    <h1>Обследование ЛЭП</h1>
+    <div class="buttons">
       <button id="btn-start" class="btn btn-start">Старт</button>
       <button id="btn-stop" class="btn btn-stop">Стоп</button>
       <button id="btn-kill" class="btn btn-kill">Kill switch</button>
     </div>
   </header>
 
-  <section class="status-strip">
-    <div><strong>Статус миссии:</strong> <span id="mission-state">Ожидание</span></div>
-    <div><strong>Этап:</strong> <span id="mission-detail">—</span></div>
-    <div><strong>Дрон (aruco_map):</strong> <span id="drone-coords">—</span></div>
-    <div><strong>Изоляторы (/insulators):</strong> <span id="ins-count">0 / 12</span></div>
-  </section>
+  <div class="status-bar">
+    <span>ROS 2: <strong id="ros-status">подключение...</strong></span>
+    <span>Статус: <strong id="mission-state">idle</strong></span>
+    <span>Этап: <span id="mission-detail">—</span></span>
+    <span>Дрон: <span id="drone-coords">—</span></span>
+    <span>Изоляторы: <strong id="ins-count">0 / 12</strong></span>
+  </div>
 
-  <main class="layout">
-    <section class="card map-card">
-      <div class="card-header">
-        <h2>2D-карта обследования (aruco_map)</h2>
+  <main class="main">
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <h2>2D-карта (aruco_map)</h2>
         <div class="legend">
-          <span class="leg-item"><i class="dot dot-black"></i> Исправен (Чёрный)</span>
-          <span class="leg-item"><i class="dot dot-brown"></i> Износ (Коричневый)</span>
-          <span class="leg-item"><i class="dot dot-red"></i> Дефект (Красный)</span>
-          <span class="leg-item"><i class="dot dot-drone"></i> Квадрокоптер</span>
+          <span><i class="swatch sw-black"></i> Исправен</span>
+          <span><i class="swatch sw-brown"></i> Износ</span>
+          <span><i class="swatch sw-red"></i> Дефект</span>
+          <span><i class="swatch sw-drone"></i> Дрон</span>
         </div>
       </div>
-      <div class="canvas-wrap">
-        <canvas id="map-canvas" width="760" height="620"></canvas>
+      <div class="canvas-box">
+        <canvas id="map-canvas" width="680" height="580"></canvas>
       </div>
     </section>
 
-    <section class="card table-card">
-      <div class="card-header">
-        <h2>Обнаруженные изоляторы (топик /insulators)</h2>
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <h2>Изоляторы (/insulators)</h2>
       </div>
-      <div class="table-wrap">
+      <div class="table-box">
         <table>
           <thead>
             <tr>
@@ -58,7 +56,7 @@
             </tr>
           </thead>
           <tbody id="insulators-tbody">
-            <tr><td colspan="5" class="empty">Нет данных из топика /insulators</td></tr>
+            <tr><td colspan="5" class="empty">Нет данных</td></tr>
           </tbody>
         </table>
       </div>
