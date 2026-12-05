@@ -105,7 +105,7 @@ def detect_sky_pylon_rays(
     intr: CameraIntrinsics,
     cam_pos: np.ndarray,
     R_world_cam: np.ndarray,
-    min_rz: float = 0.012,
+    min_rz: float = 0.008,
     sky_diff_thresh: float = 16.0,
     weight: float = 1.0,
 ) -> list[BearingRay2D]:
@@ -163,7 +163,7 @@ def detect_sky_pylon_rays(
             span_w = end_c - start_c + 1
             sub = fg[:, start_c : end_c + 1]
             ys, xs = np.nonzero(sub)
-            if span_w < 3 or len(ys) < 12:
+            if span_w < 3 or len(ys) < 8:
                 continue
             # Ignore huge border artifacts
             if span_w > w * 0.45:
@@ -467,9 +467,9 @@ def classify_insulator_in_roi(
     if depth > 4.5:
         return None, 0.0
 
-    # Projected half-extents of 0.10 m diameter x 0.15 m tall insulator (+ small pose margin)
-    half_u = intr.fx * 0.085 / depth
-    half_v = intr.fy * 0.090 / depth
+    # Wider search window tolerates up to ~15 cm pylon localization / yaw settle error
+    half_u = intr.fx * 0.155 / depth
+    half_v = intr.fy * 0.135 / depth
 
     h, w = bgr.shape[:2]
     u0 = max(0, int(math.floor(uc - half_u)))
@@ -489,28 +489,46 @@ def classify_insulator_in_roi(
     chroma = max_c - min_c
     g_over_r = G / np.maximum(R, 1.0)
 
-    red_mask = (R > 68.0) & ((R - G) > 38.0) & ((R - B) > 38.0) & (g_over_r < 0.34)
+    red_mask = (R > 50.0) & ((R - G) > 26.0) & ((R - B) > 26.0) & (g_over_r < 0.36)
     brown_mask = (
-        (R > 38.0)
-        & (R > G + 10.0)
-        & (G > B + 5.0)
-        & ((R - B) > 18.0)
-        & (g_over_r >= 0.28)
-        & (g_over_r <= 0.72)
+        (R > 28.0)
+        & (R > G + 7.0)
+        & (G > B + 3.0)
+        & ((R - B) > 12.0)
+        & (g_over_r >= 0.26)
+        & (g_over_r <= 0.74)
         & (~red_mask)
     )
-    black_mask = (max_c < 52.0) & (chroma < 22.0) & (~brown_mask) & (~red_mask)
 
-    counts = {
-        "red": float(np.count_nonzero(red_mask)),
-        "brown": float(np.count_nonzero(brown_mask)),
-        "black": float(np.count_nonzero(black_mask)),
-    }
-    best_color = max(counts, key=lambda k: counts[k])
-    best_count = counts[best_color]
-    if best_count < 12.0:
+    red_cnt = float(np.count_nonzero(red_mask))
+    brown_cnt = float(np.count_nonzero(brown_mask))
+
+    # Chromatic colors (red/brown) are unique to insulators in this scene
+    if max(red_cnt, brown_cnt) >= 8.0:
+        if red_cnt >= brown_cnt:
+            return "red", red_cnt
+        return "brown", brown_cnt
+
+    # For black insulators, use a tighter core window to avoid distant dark floor markers
+    core_u = intr.fx * 0.115 / depth
+    core_v = intr.fy * 0.110 / depth
+    cu0 = max(0, int(math.floor(uc - core_u)))
+    cu1 = min(w, int(math.ceil(uc + core_u)))
+    cv0 = max(0, int(math.floor(vc - core_v)))
+    cv1 = min(h, int(math.ceil(vc + core_v)))
+    if cu1 - cu0 < 4 or cv1 - cv0 < 4:
         return None, 0.0
-    return best_color, best_count
+
+    croi = bgr[cv0:cv1, cu0:cu1].astype(np.float32)
+    cB, cG, cR = croi[:, :, 0], croi[:, :, 1], croi[:, :, 2]
+    c_max = np.maximum(np.maximum(cR, cG), cB)
+    c_min = np.minimum(np.minimum(cR, cG), cB)
+    c_chroma = c_max - c_min
+    black_mask = (c_max < 64.0) & (c_chroma < 24.0)
+    black_cnt = float(np.count_nonzero(black_mask))
+    if black_cnt < 8.0:
+        return None, 0.0
+    return "black", black_cnt
 
 
 def color_key_to_ru(color_key: str) -> tuple[str, str]:

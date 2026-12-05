@@ -43,7 +43,7 @@ from .vision_geometry import (
 NAN = float("nan")
 SAFE_TRANSIT_Z = 2.08  # Strictly above 1.50 m pylon height -> zero collision risk
 SCAN_Z = 1.26          # Below pylon tops (1.50 m) and above wires (1.05 m) & insulators (1.20 m)
-INSPECT_Z = 1.02       # Ideal oblique view of full pylon, blue sign (0.60 m), and all 4 insulators
+INSPECT_Z = 0.94       # Clear oblique view of blue sign (0.60 m) and both insulator tiers against sky/horizon
 MAP_SAFE_BOUND = 7.4   # Stay strictly within [-8, +8] ArUco map coverage
 
 
@@ -302,11 +302,11 @@ class LepInspector:
     def _discover_pylons(self, start_xy: np.ndarray) -> list[PylonEstimate]:
         """Autonomously locate all 3 pylons via multi-view sky-silhouette triangulation."""
         self._publish_status("running", "discovery", "Сканирование пространства с точки взлёта")
-        all_rays = self._panoramic_sky_scan(float(start_xy[0]), float(start_xy[1]), SCAN_Z, n_headings=6)
+        all_rays = self._panoramic_sky_scan(float(start_xy[0]), float(start_xy[1]), SCAN_Z, n_headings=8)
         if self._check_abort() is not None:
             return []
 
-        # Visit baseline viewpoint #2 (at safe obstacle-free transit altitude z=2.08 m!)
+        # Visit baseline viewpoint #2 and #3 (at safe obstacle-free transit altitude z=2.08 m)
         for side_idx, side in enumerate((+1.0, -1.0), start=2):
             bx, by = self._choose_next_baseline_point(start_xy, all_rays, step_dist=3.8, side=side)
             self._publish_status(
@@ -328,7 +328,7 @@ class LepInspector:
             if not self._fly_to(bx, by, SCAN_Z, speed=0.8, settle_sec=0.35):
                 return []
 
-            rays_v = self._panoramic_sky_scan(bx, by, SCAN_Z, n_headings=6)
+            rays_v = self._panoramic_sky_scan(bx, by, SCAN_Z, n_headings=8)
             all_rays.extend(rays_v)
             pylons = triangulate_pylons_from_rays(all_rays, expected_count=3)
             self.logger.info(
@@ -349,7 +349,23 @@ class LepInspector:
             if not self._fly_to(bx, by, SAFE_TRANSIT_Z, speed=0.9, settle_sec=0.2):
                 return []
 
-        return triangulate_pylons_from_rays(all_rays, expected_count=3)
+        pylons = triangulate_pylons_from_rays(all_rays, expected_count=3)
+        if len(pylons) < 3 and self._check_abort() is None:
+            if all_rays:
+                mean_dir = np.mean([r.direction for r in all_rays], axis=0)
+                nrm = float(np.linalg.norm(mean_dir))
+                mean_dir = mean_dir / nrm if nrm > 1e-4 else np.array([1.0, 0.0])
+            else:
+                mean_dir = np.array([1.0, 0.0])
+            cand = np.clip(start_xy - 3.2 * mean_dir, -5.8, 5.8)
+            bx, by = float(cand[0]), float(cand[1])
+            self._publish_status("running", "discovery", f"Доп. обзорная точка ({bx:+.1f}, {by:+.1f})")
+            if self._fly_to(bx, by, SAFE_TRANSIT_Z, speed=1.0, settle_sec=0.2):
+                if self._fly_to(bx, by, SCAN_Z, speed=0.8, settle_sec=0.35):
+                    all_rays.extend(self._panoramic_sky_scan(bx, by, SCAN_Z, n_headings=8))
+                    self._fly_to(bx, by, SAFE_TRANSIT_Z, speed=0.9, settle_sec=0.2)
+            pylons = triangulate_pylons_from_rays(all_rays, expected_count=3)
+        return pylons
 
     def _observe_pylon_at_viewpoint(
         self,
@@ -361,8 +377,25 @@ class LepInspector:
     ) -> None:
         """Hover facing `pylon` from `vp_xy`, detect blue sign, and classify near-side insulators."""
         intr = self._ensure_intrinsics()
-        yaw_to_pylon = math.atan2(float(pylon.xy[1] - vp_xy[1]), float(pylon.xy[0] - vp_xy[0]))
-        if not self._fly_to(float(vp_xy[0]), float(vp_xy[1]), INSPECT_Z, yaw=yaw_to_pylon, speed=0.95, settle_sec=0.55):
+        vp_clipped = np.array(
+            [
+                float(np.clip(vp_xy[0], -MAP_SAFE_BOUND, MAP_SAFE_BOUND)),
+                float(np.clip(vp_xy[1], -MAP_SAFE_BOUND, MAP_SAFE_BOUND)),
+            ],
+            dtype=float,
+        )
+        yaw_to_pylon = math.atan2(
+            float(pylon.xy[1] - vp_clipped[1]),
+            float(pylon.xy[0] - vp_clipped[0]),
+        )
+        if not self._fly_to(
+            float(vp_clipped[0]),
+            float(vp_clipped[1]),
+            INSPECT_Z,
+            yaw=yaw_to_pylon,
+            speed=0.95,
+            settle_sec=0.55,
+        ):
             return
 
         if not hasattr(pylon, "_phys_votes"):
@@ -373,12 +406,12 @@ class LepInspector:
                 (-1, "lower"): {"black": 0.0, "brown": 0.0, "red": 0.0},
             }
 
-        for _ in range(3):
+        for _ in range(4):
             if self._check_abort() is not None:
                 return
             cap = self._capture_front_frame()
             if cap is None:
-                time.sleep(0.12)
+                time.sleep(0.10)
                 continue
             bgr, cam_pos, R_wc = cap
 
@@ -400,10 +433,16 @@ class LepInspector:
                 if ckey is not None:
                     pylon._phys_votes[(side_n, tier)][ckey] += conf  # type: ignore[attr-defined]
 
-            time.sleep(0.12)
+            time.sleep(0.10)
 
         self._sync_phys_votes_to_slots(pylon)
         self._update_pylon_records(pylon)
+
+    def _side_has_missing_insulator(self, pylon: PylonEstimate, side_n: int) -> bool:
+        if not hasattr(pylon, "_phys_votes"):
+            return True
+        pv = pylon._phys_votes  # type: ignore[attr-defined]
+        return any(max(pv[(side_n, tier)].values()) <= 0.0 for tier in ("upper", "lower"))
 
     def _sync_phys_votes_to_slots(self, pylon: PylonEstimate) -> None:
         if pylon.front_sign is None or not hasattr(pylon, "_phys_votes"):
@@ -470,6 +509,9 @@ class LepInspector:
             vp_after = pylon.xy + oblique_along * line_u + corridor_lat * line_n
             self._observe_pylon_at_viewpoint(pylon, line_u, line_n, vp_before, side_n=+1)
             self._observe_pylon_at_viewpoint(pylon, line_u, line_n, vp_after, side_n=+1)
+            if self._side_has_missing_insulator(pylon, +1) and self._check_abort() is None:
+                vp_mid = pylon.xy + 1.25 * line_n
+                self._observe_pylon_at_viewpoint(pylon, line_u, line_n, vp_mid, side_n=+1)
 
         # Safe turnaround over pylon_3 at SAFE_TRANSIT_Z (strictly above 1.50 m pylons & inside map!)
         if self._check_abort() is not None:
@@ -493,6 +535,9 @@ class LepInspector:
             vp_before = pylon.xy - oblique_along * line_u - corridor_lat * line_n
             self._observe_pylon_at_viewpoint(pylon, line_u, line_n, vp_after, side_n=-1)
             self._observe_pylon_at_viewpoint(pylon, line_u, line_n, vp_before, side_n=-1)
+            if self._side_has_missing_insulator(pylon, -1) and self._check_abort() is None:
+                vp_mid = pylon.xy - 1.25 * line_n
+                self._observe_pylon_at_viewpoint(pylon, line_u, line_n, vp_mid, side_n=-1)
 
         # Propagate consensus front_sign if any pylon had ambiguous blue score, then publish all 12 records
         known_signs = [p.front_sign for p in self._pylons if p.front_sign is not None]
